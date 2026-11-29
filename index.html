@@ -18,11 +18,12 @@
       background: transparent;
       font-family: "Nunito Sans", sans-serif;
     }
-    .button-wrapper {
+    .actions-stack {
       position: relative;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
+      gap: 10px;
     }
     .copy-button {
       display: inline-flex;
@@ -61,6 +62,37 @@
       flex: none;
       color: #0b2e46;
     }
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 20px;
+      border: 1.5px solid rgba(96, 193, 229, 0.55);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0b2e46;
+      font-family: "Nunito Sans", sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(11, 46, 70, 0.06);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .back-button:hover {
+      background: #e9f8fd;
+      border-color: #60C1E5;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(96, 193, 229, 0.24);
+    }
+    .back-button:active {
+      transform: translateY(0);
+    }
+    .back-button:focus-visible {
+      outline: 3px solid #60C1E5;
+      outline-offset: 3px;
+    }
     .toast {
       position: absolute;
       bottom: calc(100% + 10px);
@@ -87,12 +119,12 @@
       background: #b64040;
     }
     @media (prefers-reduced-motion: reduce) {
-      .copy-button, .toast { transition: none; }
+      .copy-button, .back-button, .toast { transition: none; }
     }
   </style>
  </head>
  <body>
-  <div class="button-wrapper">
+  <div class="actions-stack">
    <div id="copy-notification" class="toast" role="status" aria-live="polite"></div>
    <button id="copy-account-button" class="copy-button" type="button" data-owner="Elfanda Maulidah Eka Suci" data-account="2000776125" aria-label="Salin Nomor Rekening Elfanda Maulidah Eka Suci">
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -101,10 +133,12 @@
     </svg>
     <span>Salin Nomor Rekening</span>
    </button>
+   <a id="back-button" class="back-button" href="https://mpi-pengantarekonomi.my.canva.site/intimate-wedding-fanda-dan-andre/information" target="_top" rel="noopener noreferrer">Kembali</a>
   </div>
 
   <script>
     const copyButton = document.getElementById('copy-account-button');
+    const backButton = document.getElementById('back-button');
     const toast = document.getElementById('copy-notification');
     let toastTimer;
 
@@ -139,6 +173,18 @@
       }
       temporaryInput.remove();
       showToast(copied ? 'Berhasil di salin!' : 'Gagal menyalin nomor.', !copied);
+    });
+
+    backButton.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetUrl = backButton.getAttribute('href');
+      try {
+        if (window.top && window.top !== window.self) {
+          window.top.location.href = targetUrl;
+          return;
+        }
+      } catch (_) {}
+      window.location.href = targetUrl;
     });
   </script>
  </body>
